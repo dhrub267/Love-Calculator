@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love Calculator</title>
+</head>
+<body>
+
+    <h1><strong>Made by Dhrub Kumar Thakur</strong></h1>
+    <h1>Love Calculator</h1>
+
+    <form id="form">
+        <label>Boy</label>
+        <input type="text" id="Boy" required><br><br>
+
+        <label>Girl</label>
+        <input type="text" id="Girl" required><br><br>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <h1>Result: <span id="result">0%</span></h1>
+
+    <script>
+        const form = document.getElementById("form");
+
+        form.addEventListener("submit", function (event) {
+            event.preventDefault(); // ❗ page reload roka
+
+            const boy = document.getElementById("Boy").value;
+            const girl = document.getElementById("Girl").value;
+
+            const result = (boy.length + girl.length) % 101;
+
+            document.getElementById("result").textContent = result + "%";
+        });
+    </script>
+
+</body>
+</html>
